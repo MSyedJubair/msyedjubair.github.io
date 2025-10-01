@@ -1,0 +1,660 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Syed Jubair — Web Developer</title>
+
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* =========================
+       Variables & Reset
+       ========================= */
+    :root{
+      --bg-1: #05060a;
+      --bg-2: #071430; /* dark-blue */
+      --neon-cyan: #00e5ff;
+      --neon-purple: #9b7bff;
+      --card-bg: rgba(255,255,255,0.03);
+      --glass: rgba(255,255,255,0.04);
+      --glass-2: rgba(255,255,255,0.02);
+      --muted: rgba(255,255,255,0.65);
+      --accent: linear-gradient(90deg,var(--neon-cyan),var(--neon-purple));
+      --radius: 14px;
+      --glass-border: rgba(255,255,255,0.06);
+      --bp-md: 880px;
+    }
+    *{box-sizing: border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: "Montserrat", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      color: #e6eef8;
+      background: linear-gradient(180deg,var(--bg-1),var(--bg-2));
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      background-attachment: fixed;
+      overflow-x:hidden;
+    }
+
+    /* =========================
+       Animated floating bubbles (pure CSS)
+       ========================= */
+    .bubbles {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .bubble {
+      position: absolute;
+      background: radial-gradient(circle at 35% 25%, rgba(255,255,255,0.06), rgba(255,255,255,0.01) 50%);
+      border-radius: 50%;
+      box-shadow: 0 8px 40px rgba(75, 75, 75, 0.6), 0 0 40px rgba(0,0,0,0.6) inset;
+      opacity: 0.7;
+      filter: blur(12px);
+      animation: floatUp linear infinite;
+      transform: translateY(0);
+    }
+    /* create a few bubble sizes/positions using inline styles in HTML for variety */
+    @keyframes floatUp {
+      0% { transform: translateY(120vh) scale(0.8); opacity: 0.65; }
+      50% { opacity: 0.85; }
+      100% { transform: translateY(-30vh) scale(1.05); opacity: 0.0; }
+    }
+
+    /* =========================
+       Page layout
+       ========================= */
+    .container{
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      z-index: 5; /* above bubbles */
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 36px;
+    }
+
+    /* Navbar */
+    .nav {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:16px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+    .logo {
+      width:44px;
+      height:44px;
+      border-radius:10px;
+      background: linear-gradient(135deg,var(--neon-cyan),var(--neon-purple));
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      color:#051024;
+      box-shadow: 0 6px 28px rgba(155,123,255,0.16);
+    }
+    nav ul{
+      list-style:none;
+      display:flex;
+      gap:18px;
+      margin:0;
+      padding:0;
+      align-items:center;
+    }
+    nav a{
+      color:var(--muted);
+      text-decoration:none;
+      font-weight:600;
+      padding:8px 12px;
+      border-radius:10px;
+      transition: all .18s ease;
+      letter-spacing:0.2px;
+    }
+    nav a:hover{
+      color: #fff;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.5);
+    }
+
+    /* Hero */
+    .hero{
+      display:flex;
+      gap:28px;
+      align-items:center;
+      justify-content:space-between;
+      padding:28px;
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 40px rgba(4,6,12,0.6);
+      margin-bottom: 28px;
+    }
+    .hero-left{
+      max-width: 66%;
+    }
+    .eyebrow{
+      display:inline-block;
+      font-size:13px;
+      padding:6px 10px;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(0,229,255,0.06), rgba(155,123,255,0.06));
+      color: var(--neon-cyan);
+      font-weight:600;
+      margin-bottom:12px;
+    }
+    h1{
+      font-size:44px;
+      margin:0 0 8px 0;
+      line-height:1.02;
+      letter-spacing:-0.6px;
+      color: linear-gradient(90deg,#fff,#cfeeff);
+    }
+    .tagline{
+      font-size:16px;
+      color:var(--muted);
+      margin-bottom:18px;
+    }
+    .cta {
+      display:inline-flex;
+      align-items:center;
+      gap:12px;
+      background: linear-gradient(90deg, rgba(0,229,255,0.06), rgba(155,123,255,0.06));
+      border: 1px solid rgba(0,229,255,0.12);
+      padding:10px 16px;
+      border-radius:12px;
+      color: #e6f9ff;
+      font-weight:700;
+      cursor:pointer;
+      text-decoration:none;
+      box-shadow: 0 8px 36px rgba(0,229,255,0.06);
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .cta:hover{ transform: translateY(-4px); box-shadow: 0 18px 60px rgba(0,229,255,0.08); }
+
+    .hero-right{
+      width:220px;
+      height:220px;
+      border-radius: 16px;
+      background: radial-gradient(circle at 20% 20%, rgba(155,123,255,0.14), rgba(0,229,255,0.06));
+      display:grid;
+      place-items:center;
+      border:1px solid var(--glass-border);
+      box-shadow: 0 18px 60px rgba(7,20,48,0.6);
+      text-align:center;
+      padding:14px;
+    }
+    .hero-avatar {
+      width:160px;
+      height:160px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+      display:grid;
+      place-items:center;
+      font-weight:800;
+      color: #e7f8ff;
+      font-size:46px;
+      border: 1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Sections layout */
+    section{
+      margin-bottom:28px;
+    }
+    .grid{
+      display:grid;
+      gap:16px;
+    }
+    .cards-3{ grid-template-columns: repeat(3, 1fr); }
+    .cards-2{ grid-template-columns: repeat(2, 1fr); }
+    .cards-1{ grid-template-columns: 1fr; }
+
+    /* Card style */
+    .card{
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      padding:18px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 8px 30px rgba(2,6,12,0.6);
+      transition: transform .18s ease, box-shadow .18s ease;
+      cursor: default;
+    }
+    .card:hover{
+      transform: translateY(-8px) rotateX(4deg);
+      box-shadow: 0 22px 80px rgba(0,0,0,0.6);
+    }
+    .card h3{ margin:0 0 8px 0; font-size:18px; }
+    .card p{ margin:0; color:var(--muted); font-size:14px; line-height:1.45; }
+
+    /* tags / badges */
+    .badges{ display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+    .badge{
+      padding:6px 10px;
+      border-radius:10px;
+      font-weight:700;
+      font-size:13px;
+      backdrop-filter: blur(6px);
+      background: linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border:1px solid rgba(255,255,255,0.03);
+    }
+
+    /* Tech icons row */
+    .icons{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      flex-wrap:wrap;
+    }
+    .tech{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 10px;
+      border-radius:10px;
+      min-width:140px;
+      border:1px solid rgba(255,255,255,0.03);
+      background: linear-gradient(180deg, rgba(255,255,255,0.01), transparent);
+    }
+    .tech svg{ width:28px; height:28px; }
+
+    /* Projects */
+    .project-card{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+    }
+    .project-thumb{
+      min-width:100px;
+      height:70px;
+      border-radius:10px;
+      border:1px solid rgba(255,255,255,0.03);
+      background: linear-gradient(135deg, rgba(0,229,255,0.03), rgba(155,123,255,0.02));
+      display:grid;
+      place-items:center;
+      font-weight:700;
+      color: #dff9ff;
+    }
+    .project-info h4{ margin:0 0 6px 0; font-size:16px; }
+    .project-info p{ margin:0; font-size:13px; color:var(--muted); }
+
+    /* Development philosophy */
+    .philosophy { display:flex; gap:12px; flex-wrap:wrap; }
+    .philo-card{ flex:1 1 250px; display:flex; gap:12px; align-items:center; }
+
+    /* Contact cards */
+    .contacts { display:flex; gap:12px; flex-wrap:wrap; }
+    .contact-card{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      padding:12px;
+      min-width:200px;
+    }
+    .contact-card svg{ width:34px; height:34px; }
+
+    /* footer */
+    footer{
+      text-align:center;
+      padding:20px 0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    /* Responsive */
+    @media (max-width: 880px){
+      .hero{ flex-direction:column; align-items:flex-start; }
+      .hero-left{ max-width:100%; }
+      .hero-right{ width:100%; height:160px; }
+      .cards-3{ grid-template-columns: 1fr; }
+      .cards-2{ grid-template-columns: 1fr; }
+      nav ul{ display:none; } /* keep it simple for small devices */
+      .container{ padding:20px; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Floating bubbles layer -->
+  <div class="bubbles" aria-hidden="true">
+    <!-- A handful of bubbles with varying sizes/durations/left positions -->
+    <div class="bubble" style="width:220px;height:220px;left:6%;bottom:-60px;animation-duration:28s;opacity:0.55;"></div>
+    <div class="bubble" style="width:120px;height:120px;left:22%;bottom:-40px;animation-duration:18s;animation-delay:3s;opacity:0.45;"></div>
+    <div class="bubble" style="width:320px;height:320px;left:72%;bottom:-180px;animation-duration:36s;animation-delay:6s;opacity:0.5;"></div>
+    <div class="bubble" style="width:80px;height:80px;left:50%;bottom:-40px;animation-duration:14s;animation-delay:1s;opacity:0.6;"></div>
+    <div class="bubble" style="width:180px;height:180px;left:86%;bottom:-60px;animation-duration:22s;animation-delay:5s;opacity:0.42;"></div>
+  </div>
+
+  <div class="container">
+    <!-- NAV -->
+    <header class="nav" role="banner">
+      <div class="brand">
+        <div class="logo">SJ</div>
+        <div>
+          <div style="font-weight:700;">Syed Jubair</div>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">Web Developer</div>
+        </div>
+      </div>
+
+      <nav role="navigation" aria-label="Main">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero" aria-labelledby="hero-title">
+      <div class="hero-left">
+        <span class="eyebrow">Full Stack • Python • ML</span>
+        <h1 id="hero-title">Syed Jubair</h1>
+        <div class="tagline">Web Developer | Python Automation | Data Enthusiast</div>
+        <div style="display:flex;gap:12px;align-items:center;">
+          <a class="cta" href="#contact" id="hire-cta" role="button" title="Hire Me">
+            Hire Me
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+
+          <a class="badge" href="#projects">View Projects</a>
+        </div>
+      </div>
+
+      <div class="hero-right" aria-hidden="true">
+        <div class="hero-avatar">SJ</div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-title">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <h2 id="about-title" style="margin:0;">About Me</h2>
+        <div style="color:var(--muted);font-size:14px;">Freelancer • Problem solver</div>
+      </div>
+
+      <div class="grid cards-2">
+        <div class="card">
+          <h3>Summary</h3>
+          <p>
+            I'm <strong>Syed Jubair</strong>, a web developer with a strong background in Python automation, web scraping, and data-driven solutions.
+            I build modern, responsive websites and web apps, and I integrate automation and data workflows to help clients scale.
+          </p>
+
+          <div class="badges" style="margin-top:12px;">
+            <span class="badge">Web Development</span>
+            <span class="badge">Python Automation</span>
+            <span class="badge">Data Science</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Facts</h3>
+          <p><strong>Primary:</strong> Frontend & backend with emphasis on clean UI and modular code.<br>
+          <strong>Tools:</strong> HTML, CSS, JavaScript, Python, Flask/Node, scraping frameworks.<br>
+          <strong>Approach:</strong> Minimal, performant, and maintainable + APIs and automation when needed.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section aria-labelledby="tech-title">
+      <h2 id="tech-title" style="margin-bottom:12px;">Tech Stack & Skills</h2>
+
+      <div class="grid cards-3">
+        <div class="card">
+          <h3>Core Web</h3>
+          <div class="icons" style="margin-top:12px;">
+            <div class="tech">
+              <!-- HTML5 icon (simple SVG) -->
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 3h20l-1.8 20L12 22 3.8 23 2 3z"></path></svg>
+              <div>
+                <div style="font-weight:700">HTML</div>
+                <div style="font-size:13px;color:var(--muted)">Semantic markup</div>
+              </div>
+            </div>
+
+            <div class="tech">
+              <!-- CSS icon -->
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 22l7-2 1-17H4l1 17 7 2z"></path></svg>
+              <div>
+                <div style="font-weight:700">CSS</div>
+                <div style="font-size:13px;color:var(--muted)">Responsive styles</div>
+              </div>
+            </div>
+
+            <div class="tech">
+              <!-- JS icon -->
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 2h20v20H2z"></path></svg>
+              <div>
+                <div style="font-weight:700">JavaScript</div>
+                <div style="font-size:13px;color:var(--muted)">Interactive UIs</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Python & Data</h3>
+          <div class="icons" style="margin-top:12px;">
+            <div class="tech">
+              <!-- Python-ish icon -->
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2c5 0 9 4 9 9v2H7V9a5 5 0 015-5z"></path></svg>
+              <div>
+                <div style="font-weight:700">Python</div>
+                <div style="font-size:13px;color:var(--muted)">Automation & scraping</div>
+              </div>
+            </div>
+
+            <div class="tech">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="14" x="3" y="5" rx="2" ry="2" /></svg>
+              <div>
+                <div style="font-weight:700">Data/ML</div>
+                <div style="font-size:13px;color:var(--muted)">Pandas, scikit, basics of DL</div>
+              </div>
+            </div>
+
+            <div class="tech">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/></svg>
+              <div>
+                <div style="font-weight:700">Scraping</div>
+                <div style="font-size:13px;color:var(--muted)">Requests, BeautifulSoup, Selenium</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Other Tools</h3>
+          <div class="badges" style="margin-top:12px;">
+            <span class="badge">Git</span>
+            <span class="badge">REST APIs</span>
+            <span class="badge">Docker (basics)</span>
+            <span class="badge">CI/CD</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects" aria-labelledby="projects-title">
+      <h2 id="projects-title">Projects</h2>
+
+      <div class="grid cards-3" style="margin-top:12px;">
+        <!-- Project 1 -->
+        <div class="card project-card">
+          <div class="project-thumb">P1</div>
+          <div class="project-info">
+            <h4>Web Scraping & Dashboard</h4>
+            <p>Scraped product data, cleaned and visualized it in a lightweight Flask dashboard with export features.</p>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="card project-card">
+          <div class="project-thumb">P2</div>
+          <div class="project-info">
+            <h4>Portfolio Template</h4>
+            <p>Static HTML/CSS portfolio template optimized for fast loads and easy editing—used for freelance clients.</p>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="card project-card">
+          <div class="project-thumb">P3</div>
+          <div class="project-info">
+            <h4>Automation Scripts</h4>
+            <p>Batch automation to update spreadsheets, fetch data, and notify via messaging services using Python.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Development Philosophy -->
+    <section aria-labelledby="philo-title">
+      <h2 id="philo-title">Development Philosophy</h2>
+
+      <div class="philosophy" style="margin-top:12px;">
+        <div class="card philo-card">
+          <div style="width:48px;height:48px;border-radius:10px;background:var(--glass);display:grid;place-items:center;border:1px solid var(--glass-border);">
+            <!-- icon -->
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2l4 7h6l-5 4 2 9-8-5-8 5 2-9-5-4h6z"/></svg>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px 0;font-size:16px;">Build for humans</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">Readable code and intuitive UX over clever complexity.</p>
+          </div>
+        </div>
+
+        <div class="card philo-card">
+          <div style="width:48px;height:48px;border-radius:10px;background:var(--glass);display:grid;place-items:center;border:1px solid var(--glass-border);">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16v2H4zM4 9h10v2H4zM4 14h7v2H4z"/></svg>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px 0;font-size:16px;">Automate & scale</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">Use automation where it saves time and reduces errors.</p>
+          </div>
+        </div>
+
+        <div class="card philo-card">
+          <div style="width:48px;height:48px;border-radius:10px;background:var(--glass);display:grid;place-items:center;border:1px solid var(--glass-border);">
+            <svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20z"/></svg>
+          </div>
+          <div>
+            <h3 style="margin:0 0 6px 0;font-size:16px;">Data-aware</h3>
+            <p style="margin:0;color:var(--muted);font-size:14px;">Decisions grounded in data and simple experiments.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <p style="color:var(--muted);margin-top:6px;">Reach me on any of the platforms below — or drop a message describing your project.</p>
+
+      <div class="grid cards-3" style="margin-top:12px;">
+        <div class="card">
+          <h3>Message Me</h3>
+          <p>Prefer email or direct message. Describe the project, timeline, and budget for a faster reply.</p>
+          <div style="margin-top:12px;">
+            <a class="cta" href="mailto:m.syedjubair@gmail.com">Email Me</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Social / Code</h3>
+          <div class="contacts" style="margin-top:12px;">
+            <!-- GitHub -->
+            <div class="contact-card card" style="align-items:center;">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2C6.5 2 2 6.5 2 12c0 4.4 2.9 8.1 6.9 9.4.5.1.7-.2.7-.5v-1.8c-2.8.6-3.4-1.2-3.4-1.2-.5-1.2-1.1-1.6-1.1-1.6-.9-.6.1-.6.1-.6 1 .1 1.6 1 1.6 1 .9 1.6 2.4 1.1 3 .8.1-.7.4-1.1.7-1.4-2.2-.3-4.5-1.1-4.5-5 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.6 0 0 .9-.3 3 .1.9-.3 1.9-.4 2.9-.4s2 .1 2.9.4c2.1-.4 3-.1 3-.1.6 1.3.2 2.3.1 2.6.7.7 1.1 1.7 1.1 2.8 0 3.9-2.3 4.7-4.5 5 .4.4.7 1 .7 2v3c0 .3.2.6.7.5A10 10 0 0022 12c0-5.5-4.5-10-10-10z"/></svg>
+              <div>
+                <div style="font-weight:700;">GitHub</div>
+                <div style="font-size:13px;color:var(--muted);"><a href="https://github.com/MSyedJubair" style="color: white; text-decoration: none;">MSyedJubair</a></div>
+              </div>
+            </div>
+
+            <!-- Discord -->
+            <div class="contact-card card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 10a1.5 1.5 0 11.001 3.001A1.5 1.5 0 017 10zm10 0a1.5 1.5 0 11.001 3.001A1.5 1.5 0 0117 10z"></path></svg>
+              <div>
+                <div style="font-weight:700;">Discord</div>
+                <div style="font-size:13px;color:var(--muted);"><a href="https://www.discord.gg/syedjubair" style="color: white; text-decoration: none;">syedjubair</a></div>
+              </div>
+            </div>
+
+            <!-- Instagram -->
+            <div class="contact-card card">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="4" ry="4"/></svg>
+              <div>
+                <div style="font-weight:700;">Instagram</div>
+                <div style="font-size:13px;color:var(--muted);"><a href="https://www.Instagram.com/m.syedjubair" style="color: white; text-decoration: none;">m.syedjubair</a></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Quick Contact</h3>
+          <p style="margin-bottom:12px;color:var(--muted);">Prefer a short form? Paste your project brief below and I'll get back within a day.</p>
+          <form onsubmit="alert('This is a demo form. Replace action with your endpoint.');return false;">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <input placeholder="Your name" required style="padding:10px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;color:#e6eef8;">
+              <input placeholder="Email" required style="padding:10px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;color:#e6eef8;">
+              <textarea placeholder="Brief message" rows="3" style="padding:10px;border-radius:10px;border:1px solid var(--glass-border);background:transparent;color:#e6eef8;"></textarea>
+              <button type="submit" class="cta" style="width:100%;">Send</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // Set year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Smooth scroll for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', e=>{
+        const target = document.querySelector(a.getAttribute('href'));
+        if(target){
+          e.preventDefault();
+          target.scrollIntoView({behavior:'smooth', block:'start'});
+        }
+      });
+    });
+
+    // Tiny touch: focus on the email input on 'Hire Me' click (if desktop)
+    document.getElementById('hire-cta').addEventListener('click', ()=>{
+      setTimeout(()=>{
+        const el = document.querySelector('#contact input[type="text"], #contact input[type="email"]');
+        if(el) el.focus();
+      }, 700);
+    });
+
+    // Optional: make bubble animations slightly vary on page re-focus
+    document.addEventListener('visibilitychange', ()=>{
+      if(document.visibilityState === 'visible'){
+        document.querySelectorAll('.bubble').forEach((b,i)=>{
+          b.style.animationDelay = (Math.random()*6)+'s';
+          b.style.animationDuration = (14 + Math.random()*26)+'s';
+        });
+      }
+    });
+  </script>
+</body>
+</html>
